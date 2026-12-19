@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FixMyPhone AI</title>
+
+<style>
+* {
+box-sizing: border-box;
+}
+
+body {
+font-family: Arial, sans-serif;
+background: #101827;
+color: white;
+margin: 0;
+padding: 15px;
+}
+
+.container {
+max-width: 500px;
+margin: auto;
+}
+
+header {
+text-align: center;
+padding: 20px 0;
+}
+
+header h1 {
+color: #00d9ff;
+font-size: 30px;
+}
+
+header p {
+color: #b8c5d6;
+}
+
+.box {
+background: #1e293b;
+padding: 18px;
+border-radius: 12px;
+margin-bottom: 18px;
+}
+
+h2 {
+color: #00d9ff;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 13px;
+margin: 10px 0;
+border: none;
+border-radius: 7px;
+font-size: 16px;
+}
+
+textarea {
+height: 130px;
+resize: vertical;
+}
+
+button {
+width: 100%;
+padding: 15px;
+background: #00d9ff;
+color: #101827;
+font-size: 17px;
+font-weight: bold;
+border: none;
+border-radius: 8px;
+margin-top: 10px;
+}
+
+button:active {
+background: #00aacc;
+}
+
+#answer {
+white-space: pre-line;
+line-height: 1.7;
+color: white;
+}
+
+footer {
+text-align: center;
+color: #8899aa;
+padding: 20px;
+font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h1>🔧 FixMyPhone AI</h1>
+<p>Smart Phone Repair Assistant</p>
+<p>Phone Repair Made Easier</p>
+</header>
+
+<div class="box">
+
+<h2>🌍 Language</h2>
+
+<select id="language">
+<option value="en">English</option>
+<option value="sn">Shona</option>
+</select>
+
+</div>
+
+<div class="box">
+
+<h2>📱 Phone Information</h2>
+
+<input
+type="text"
+id="model"
+placeholder="Phone Model e.g Samsung A14">
+
+<select id="category">
+
+<option value="general">Select Problem Category</option>
+
+<option value="charging">Charging Problem</option>
+
+<option value="network">Network Problem</option>
+
+<option value="heating">Overheating</option>
+
+<option value="restart">Restart / No Power</option>
+
+<option value="display">Display / LCD Problem</option>
+
+<option value="software">Software Problem</option>
+
+<option value="motherboard">Motherboard Fault</option>
+
+</select>
+
+</div>
+
+<div class="box">
+
+<h2>🔍 Describe Your Problem</h2>
+
+<textarea
+id="problem"
+placeholder="Describe your phone problem here. Include voltage and current readings if available."></textarea>
+
+<button onclick="diagnose()">
+🤖 Diagnose Problem
+</button>
+
+</div>
+
+<div class="box">
+
+<h2>📋 Diagnosis Results</h2>
+
+<div id="answer">
+Your diagnosis will appear here.
+</div>
+
+</div>
+
+<footer>
+FixMyPhone AI Version 2.0
+<br>
+Built for Phone Repair Technicians
+</footer>
+
+</div>
+
+<script>
+
+function diagnose() {
+
+let model = document.getElementById("model").value;
+
+let problem = document.getElementById("problem").value.toLowerCase();
+
+let category = document.getElementById("category").value;
+
+let lang = document.getElementById("language").value;
+
+let answer = "";
+
+if(problem.trim() === "") {
+
+alert("Please describe the phone problem first!");
+
+return;
+
+}
+
+// CHARGING
+
+if(category === "charging" ||
+problem.includes("charging") ||
+problem.includes("charge")) {
+
+answer = lang === "en" ?
+
+"CHARGING DIAGNOSIS\n\n1. Check USB input voltage.\n2. Inspect charging port.\n3. Check VBUS line continuity.\n4. Measure OVP IC input and output.\n5. Measure charging IC input and output.\n6. Check battery connector voltage.\n7. Check for short circuits.\n\nIMPORTANT: Do not replace the charging IC without confirming its input, output and control signals."
+
+:
+
+"KUONGORORA CHARGING\n\n1. Yera USB input voltage.\n2. Ongorora charging port.\n3. Check continuity yeVBUS line.\n4. Yera input neoutput yeOVP IC.\n5. Yera input neoutput yecharging IC.\n6. Tarisa battery connector voltage.\n7. Tsvaga short circuits.\n\nCHERECHEDZA: Usachinje charging IC usina kutanga waongorora input, output uye control signals.";
+
+}
+
+// NETWORK
+
+else if(category === "network" ||
+problem.includes("network") ||
+problem.includes("signal")) {
+
+answer = lang === "en" ?
+
+"NETWORK DIAGNOSIS\n\n1. Test another SIM card.\n2. Check IMEI.\n3. Check baseband status.\n4. Inspect antenna contacts.\n5. Check RF section.\n6. Check network power supplies.\n7. Inspect corrosion and damaged components."
+
+:
+
+"KUONGORORA NETWORK\n\n1. Edza imwe SIM card.\n2. Tarisa IMEI.\n3. Tarisa baseband status.\n4. Ongorora antenna contacts.\n5. Tarisa RF section.\n6. Ongorora network power supplies.\n7. Tarisa corrosion uye damaged components.";
+
+}
+
+// OVERHEATING
+
+else if(category === "heating" ||
+problem.includes("heating") ||
+problem.includes("hot") ||
+problem.includes("heat")) {
+
+answer = lang === "en" ?
+
+"OVERHEATING DIAGNOSIS\n\n1. Check DC power supply current.\n2. Identify the heating component.\n3. Measure resistance to ground.\n4. Inspect PMIC area.\n5. Inspect CPU power lines.\n6. Check charging circuit.\n7. Look for shorted capacitors.\n\nWARNING: Stop testing if the component becomes dangerously hot."
+
+:
+
+"KUONGORORA KUPISA\n\n1. Tarisa current paDC power supply.\n2. Tsvaga component iri kupisa.\n3. Yera resistance to ground.\n4. Ongorora PMIC area.\n5. Tarisa CPU power lines.\n6. Ongorora charging circuit.\n7. Tsvaga capacitors dzine short.\n\nCHENJERERO: Mira testing kana component yanyanya kupisa.";
+
+}
+
+// RESTART / NO POWER
+
+else if(category === "restart" ||
+problem.includes("restart") ||
+problem.includes("reboot") ||
+problem.includes("power")) {
+
+answer = lang === "en" ?
+
+"RESTART / NO POWER DIAGNOSIS\n\n1. Test battery voltage.\n2. Check battery connector.\n3. Inspect power button.\n4. Monitor DC current consumption.\n5. Check motherboard power rails.\n6. Inspect PMIC.\n7. Check software and firmware."
+
+:
+
+"KUONGORORA RESTART / NO POWER\n\n1. Yera battery voltage.\n2. Tarisa battery connector.\n3. Ongorora power button.\n4. Tarisa current paDC power supply.\n5. Tarisa motherboard power rails.\n6. Ongorora PMIC.\n7. Tarisa software nefirmware.";
+
+}
+
+// DISPLAY
+
+else if(category === "display" ||
+problem.includes("display") ||
+problem.includes("screen") ||
+problem.includes("lcd")) {
+
+answer = lang === "en" ?
+
+"DISPLAY DIAGNOSIS\n\n1. Test with a known-good LCD.\n2. Inspect LCD connector.\n3. Check display power supply.\n4. Inspect backlight circuit.\n5. Check LCD flex cable.\n6. Inspect display filters and connectors."
+
+:
+
+"KUONGORORA DISPLAY\n\n1. Edza LCD yakanaka.\n2. Tarisa LCD connector.\n3. Yera display power supply.\n4. Ongorora backlight circuit.\n5. Tarisa LCD flex cable.\n6. Ongorora display filters nemaconnectors.";
+
+}
+
+// SOFTWARE
+
+else if(category === "software") {
+
+answer = lang === "en" ?
+
+"SOFTWARE DIAGNOSIS\n\n1. Check Android version.\n2. Check available storage.\n3. Check system errors.\n4. Test safe mode.\n5. Check firmware compatibility.\n6. Backup customer data before flashing or resetting."
+
+:
+
+"KUONGORORA SOFTWARE\n\n1. Tarisa Android version.\n2. Tarisa storage space.\n3. Ongorora system errors.\n4. Edza safe mode.\n5. Tarisa firmware compatibility.\n6. Chengetedza data yemutengi usati waflash kana kuita reset.";
+
+}
+
+// MOTHERBOARD
+
+else if(category === "motherboard") {
+
+answer = lang === "en" ?
+
+"MOTHERBOARD DIAGNOSIS\n\n1. Inspect motherboard for corrosion.\n2. Check battery connector.\n3. Measure resistance to ground.\n4. Check main power rails.\n5. Inspect PMIC and CPU area.\n6. Check charging circuit.\n7. Locate short circuits before replacing components."
+
+:
+
+"KUONGORORA MOTHERBOARD\n\n1. Ongorora motherboard kuti haina corrosion here.\n2. Tarisa battery connector.\n3. Yera resistance to ground.\n4. Tarisa main power rails.\n5. Ongorora PMIC neCPU area.\n6. Tarisa charging circuit.\n7. Tsvaga short circuit usati wachinja components.";
+
+}
+
+// GENERAL
+
+else {
+
+answer = lang === "en" ?
+
+"GENERAL DIAGNOSIS\n\n1. Check battery voltage.\n2. Check current consumption.\n3. Inspect motherboard connectors.\n4. Check power supply rails.\n5. Look for short circuits.\n6. Gather more measurements before replacing components."
+
+:
+
+"GENERAL DIAGNOSIS\n\n1. Yera battery voltage.\n2. Tarisa current consumption.\n3. Ongorora motherboard connectors.\n4. Tarisa power supply rails.\n5. Tsvaga short circuits.\n6. Unganidza mamwe ma readings usati wachinja components.";
+
+}
+
+let result = "PHONE MODEL: " + (model || "Not specified") +
+"\n\nPROBLEM: " + problem +
+"\n\n" + answer;
+
+document.getElementById("answer").textContent = result;
+
+}
+
+</script>
+
+</body>
+</html>
